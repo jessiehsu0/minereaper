@@ -160,7 +160,7 @@ public class Grid {
 
             for (int x = 0; x < width; x++) {
                 for (int y = 0; y < height; y++) {
-                    tileGrid[x][y] = TileFactory.createTile(false);
+                    tileGrid[x][y] = TileFactory.createTile(false, x, y);
                 }
             }
 
