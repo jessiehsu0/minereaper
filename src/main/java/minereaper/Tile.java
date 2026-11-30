@@ -11,12 +11,16 @@ public class Tile {
     private boolean isRevealed = false;
     private boolean isFlagged = false;
     private int numOfAdjacentMines = INITIAL_NUM_OF_ADJACENT_MINES;
+    private int xCoord;
+    private int yCoord;
 
     private IPowerUp powerUp = null;
 
     // old constructor - potentially will bring it back
-    public Tile(boolean isMine) {
+    public Tile(boolean isMine, int xCoord, int yCoord) {
         this.isMine = isMine;
+        this.xCoord = xCoord;
+        this.yCoord = yCoord;
     }
 
     @Override
@@ -44,6 +48,14 @@ public class Tile {
         }
 
         return numOfAdjacentMines == 0 ? "_" : String.valueOf(numOfAdjacentMines);
+    }
+
+    public int getxCoord() {
+        return xCoord;
+    }
+
+    public int getyCoord() {
+        return yCoord;
     }
 
     public boolean hasPowerUp() { return powerUp != null; }

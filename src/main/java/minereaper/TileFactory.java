@@ -3,7 +3,7 @@ package minereaper;
 public class TileFactory {
     public static
 
-    Tile createTile(boolean isMine) { return new Tile(isMine); }
+    Tile createTile(boolean isMine, int x, int y) { return new Tile(isMine, x, y); }
 
-    Tile createTile() { return createTile(false); }
+//    Tile createTile() { return createTile(false); } //ummmmmm idk
 }
