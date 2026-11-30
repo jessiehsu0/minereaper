@@ -33,28 +33,15 @@ public class HideTilesPowerUp implements IPowerUp{
 
     public void execute(Player user, Player opponent, List<Tile> chosenTargets) {
         Grid opponentGrid = opponent.getGrid();
-        int tilesToHide = calculateTilesToHide(opponentGrid);
+        int numTilesToHide = calculateNumTilesToHide(opponentGrid);
 
-        int obscuredCount = 0;
-        int attemptCount = 0;
-
-        // TODO: make sure to cover edge case when tilesToHide > numRevealedTiles on opponent's board
-        while (obscuredCount < tilesToHide && attemptCount < 50) {
-            int x = random.nextInt(opponentGrid.getWidth());
-            int y = random.nextInt(opponentGrid.getHeight());
-
-            Tile tile = opponentGrid.getTile(x,y);
-            if (tile.isRevealed() && !tile.isMine()) {
-                tile.setIsRevealed(false);
-                obscuredCount++;
-            }
-            attemptCount++;
-        }
+        List<Tile> chosenTiles = selectTilesToHide(opponentGrid, chosenTargets, numTilesToHide);
+        int obscuredCount = hideTiles(chosenTiles);
 
         logger.info(user.getName() + " launched " + getName() + "! Hid " + obscuredCount + " tiles on " + opponent.getName() + "'s board.");
     }
 
-    private int calculateTilesToHide(Grid grid) {
+    private int calculateNumTilesToHide(Grid grid) {
         int totalNumOfTiles = grid.getWidth() * grid.getHeight();
         int tilesToHide = Math.max(MIN_TILES_TO_HIDE, (int) (totalNumOfTiles * HIDE_RATIO));
         return tilesToHide;
@@ -99,5 +86,14 @@ public class HideTilesPowerUp implements IPowerUp{
 
     private boolean isHideable(Tile tile) {
         return tile != null && tile.isRevealed() && !tile.isMine();
+    }
+
+    private int hideTiles(List<Tile> tiles) {
+        int count = 0;
+        for (Tile tile : tiles) {
+            tile.setIsRevealed(false);
+            count++;
+        }
+        return count;
     }
 }
