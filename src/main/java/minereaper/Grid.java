@@ -4,6 +4,8 @@ import minereaper.powerup.IPowerUp;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -171,65 +173,83 @@ public class Grid {
             return this;
         }
 
-        // TODO: if there are pre-existing power ups, we can't place over those - need to add that in
         public GridBuilder addRandomlyDispersedMines(int numOfMines) {
-            int minesPlaced = 0;
-
             int totalNumOfTiles = grid.width * grid.height;
+            int existingPowerUps = grid.getNumOfPowerUps();
+            int maxAvailableForMines = totalNumOfTiles - existingPowerUps;
 
-            if (numOfMines > totalNumOfTiles) {
-                throw new IllegalArgumentException("Cannot place more mines than total tiles!");
+            if (numOfMines < 0 || numOfMines > maxAvailableForMines) {
+                throw new IllegalArgumentException(
+                        "Invalid mine count (" + numOfMines + ") for " + maxAvailableForMines + " available tiles."
+                );
             }
 
-            while (minesPlaced < numOfMines) {
-                Tile randomTile = findRandomTileInGrid();
+            List<int[]> availableCoords = collectAvailableCoords(false, false);
+            Collections.shuffle(availableCoords, random); // randomizes coords
 
-                if (!randomTile.isMine()) {
-                    randomTile.setIsMine(true);
-                    minesPlaced++;
-                }
+            for (int i = 0; i < numOfMines; i++) {
+                int[] coords = availableCoords.get(i);
+                int x = coords[0];
+                int y = coords[1];
+                grid.getTile(x, y).setIsMine(true);
             }
 
             return this;
         }
 
-        // TODO: if there are pre-existing power ups, we can't place over those - need to add that in
-        // decompose :(
         public GridBuilder addRandomlyDispersedPowerUps(List<IPowerUp> powerUps) {
-            int totalNumOfTiles = grid.width * grid.height;
-            int availableSafeTiles = totalNumOfTiles - grid.getNumOfMines();
-
-            // TODO: modify to take num mines into account
-            if (powerUps.size() > availableSafeTiles) {
-                throw new IllegalArgumentException("Cannot place more power ups than total number of safe tiles!");
+            if (powerUps == null || powerUps.isEmpty()) {
+                return this;
             }
 
-            for (IPowerUp powerUp : powerUps) {
-                boolean placed = false;
-                int attempts = 0;
+            int totalNumOfTiles = grid.width * grid.height;
+            int availableSafeTiles = totalNumOfTiles - grid.getNumOfMines() - grid.getNumOfPowerUps();
+            if (powerUps.size() > availableSafeTiles) {
+                throw new IllegalArgumentException(
+                        "Cannot place " + powerUps.size() + " power-ups. Only " + availableSafeTiles + " empty non-mine tiles available."
+                );
+            }
 
-                while (!placed && attempts < 1000) {
-                    Tile randomTile = findRandomTileInGrid();
+            List<int[]> availableCoords = collectAvailableCoords(false, false);
+            Collections.shuffle(availableCoords, random);
 
-                    if (!randomTile.isMine() && !randomTile.hasPowerUp()) {
-                        randomTile.setPowerUp(powerUp);
-                        placed = true;
-                    }
-                    attempts++;
-                }
+            for (int i = 0; i < powerUps.size(); i++) {
+                IPowerUp powerUpToPlace = powerUps.get(i);
+                int[] coords = availableCoords.get(i);
+                int x = coords[0];
+                int y = coords[1];
+                grid.getTile(x, y).setPowerUp(powerUpToPlace);
             }
 
             return this;
         }
 
-        private Tile findRandomTileInGrid() {
-            int x = random.nextInt(grid.width);
-            int y = random.nextInt(grid.height);
-            return grid.getTile(x, y);
+        private List<int[]> collectAvailableCoords(boolean allowMines, boolean allowExistingPowerUps) {
+            List<int[]> available = new ArrayList<>();
+            for (int x = 0; x < grid.width; x++) {
+                for (int y = 0; y < grid.height; y++) {
+                    Tile tile = grid.getTile(x,y);
+                    boolean mineOk = allowMines || !tile.isMine();
+                    boolean powerUpOk = allowExistingPowerUps || !tile.hasPowerUp();
+                    if (mineOk && powerUpOk) {
+                        available.add(new int[]{x,y});
+                    }
+                }
+            }
+            return available;
         }
+
+//        private Tile findRandomTileInGrid() {
+//            int x = random.nextInt(grid.width);
+//            int y = random.nextInt(grid.height);
+//            return grid.getTile(x, y);
+//        }
 
         // TODO: probably need to fix this
         public Grid build() {
+            if (grid.tiles == null || grid.width <= 0 || grid.height <= 0) {
+                throw new IllegalStateException("Grid must have positive dimensions and initialized tiles before building");
+            }
             grid.calculateAllAdjacentMines();
             return grid;
         }
