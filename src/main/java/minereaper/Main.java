@@ -1,5 +1,6 @@
 package minereaper;
 
+import minereaper.player.ComputerPlayerStrategy;
 import minereaper.player.MediumComputerPlayerStrategy;
 import minereaper.player.HumanPlayerStrategy;
 import minereaper.powerup.PowerUpFactory;
@@ -26,7 +27,7 @@ public class Main {
                 .build();
 
         HumanPlayerStrategy human = new HumanPlayerStrategy("Player 1", humanGrid);
-        MediumComputerPlayerStrategy computer = new MediumComputerPlayerStrategy(computerGrid);
+        ComputerPlayerStrategy computer = new MediumComputerPlayerStrategy(computerGrid);
         ObservableMinereaper game = new ObservableMinereaper(human, computer);
 
         return new GameResetAction.GameSession(game, human, computer);

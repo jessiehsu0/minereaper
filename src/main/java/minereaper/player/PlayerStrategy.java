@@ -60,14 +60,6 @@ public abstract class PlayerStrategy {
             PowerUpEvent event = powerUp.execute(this, opponent);
             target.setPowerUp(null);
 
-            if (opponent instanceof MediumComputerPlayerStrategy comp && event.affectedGrid() == comp.getGrid()) {
-                comp.syncWithGrid();
-            }
-            if (this instanceof MediumComputerPlayerStrategy comp && event.affectedGrid() == comp.getGrid()) {
-                comp.syncWithGrid();
-            }
-            //TODO: REMEMBER TO FIX THIS
-
             if (powerUpListener != null) {
                 powerUpListener.onPowerUpActivated(event);
             }

@@ -10,10 +10,10 @@ import java.util.List;
 public class ObservableMinereaper extends Minereaper implements PowerUpListener {
     private final List<GameObserver> observers = new ArrayList<>();
     private final HumanPlayerStrategy human;
-    private final MediumComputerPlayerStrategy computer;
+    private final ComputerPlayerStrategy computer;
     private boolean gameOverNotified = false;
 
-    public ObservableMinereaper(HumanPlayerStrategy humanPlayer, MediumComputerPlayerStrategy computerOpponent) {
+    public ObservableMinereaper(HumanPlayerStrategy humanPlayer, ComputerPlayerStrategy computerOpponent) {
         super(humanPlayer, computerOpponent);
         this.human = humanPlayer;
         this.computer = computerOpponent;

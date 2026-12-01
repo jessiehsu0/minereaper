@@ -1,8 +1,6 @@
 package minereaper;
 
-import minereaper.player.EasyComputerPlayerStrategy;
-import minereaper.player.MediumComputerPlayerStrategy;
-import minereaper.player.HumanPlayerStrategy;
+import minereaper.player.*;
 import minereaper.powerup.PowerUpFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -28,7 +26,7 @@ public class MinereaperTest {
                 .build();
 
         HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
-        EasyComputerPlayerStrategy computerOpponent = new EasyComputerPlayerStrategy(computerOpponentGrid);
+        ComputerPlayerStrategy computerOpponent = new HardComputerPlayerStrategy(computerOpponentGrid);
         Minereaper minereaperGame = new Minereaper(humanPlayer, computerOpponent);
         minereaperGame.play();
         assert minereaperGame.isOver();
@@ -51,7 +49,7 @@ public class MinereaperTest {
                     .build();
 
             HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
-            MediumComputerPlayerStrategy computerOpponent = new MediumComputerPlayerStrategy(computerOpponentGrid);
+            ComputerPlayerStrategy computerOpponent = new MediumComputerPlayerStrategy(computerOpponentGrid);
             Minereaper game = new Minereaper(humanPlayer, computerOpponent);
 
             game.play();

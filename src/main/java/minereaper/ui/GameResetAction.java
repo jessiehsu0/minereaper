@@ -1,10 +1,9 @@
 package minereaper.ui;
 
 import minereaper.ObservableMinereaper;
+import minereaper.player.ComputerPlayerStrategy;
 import minereaper.player.MediumComputerPlayerStrategy;
 import minereaper.player.HumanPlayerStrategy;
-import minereaper.player.HumanPlayerStrategy;
-import minereaper.player.MediumComputerPlayerStrategy;
 
 public interface GameResetAction {
     GameSession createNewGame();
@@ -12,6 +11,6 @@ public interface GameResetAction {
     record GameSession(
             ObservableMinereaper game,
             HumanPlayerStrategy human,
-            MediumComputerPlayerStrategy computer
+            ComputerPlayerStrategy computer
     ) {}
 }

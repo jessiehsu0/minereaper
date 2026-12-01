@@ -16,7 +16,7 @@ import javax.swing.border.Border;
 public class MinereaperFrame extends JFrame implements GameObserver {
     private ObservableMinereaper game;
     private HumanPlayerStrategy human;
-    private MediumComputerPlayerStrategy computer;
+    private ComputerPlayerStrategy computer;
     private Tile lastComputerPick = null;
     private final GameResetAction resetAction;
     private final JButton restartButton = new JButton("Restart");
@@ -43,7 +43,7 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     public MinereaperFrame(
             ObservableMinereaper game,
             HumanPlayerStrategy human,
-            MediumComputerPlayerStrategy computer,
+            ComputerPlayerStrategy computer,
             GameResetAction resetAction
     ) {
         super("Minereaper");

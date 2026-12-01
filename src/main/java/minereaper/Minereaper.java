@@ -1,6 +1,5 @@
 package minereaper;
 
-import minereaper.player.MediumComputerPlayerStrategy;
 import minereaper.player.HumanPlayerStrategy;
 import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;

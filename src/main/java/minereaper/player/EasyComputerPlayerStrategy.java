@@ -3,9 +3,7 @@ package minereaper.player;
 import minereaper.Grid;
 import minereaper.Tile;
 
-import java.util.Arrays;
-
-public class EasyComputerPlayerStrategy extends PlayerStrategy{
+public class EasyComputerPlayerStrategy extends ComputerPlayerStrategy{
     private static final String DEFAULT_COMPUTER_PLAYER_NAME = "Easy Puta";
 
     public EasyComputerPlayerStrategy(Grid grid) {
@@ -13,20 +11,7 @@ public class EasyComputerPlayerStrategy extends PlayerStrategy{
     }
 
     @Override
-    public void makeMove(PlayerStrategy opponent) {
-        if (isDefeated()) return;
-
-        boolean moved = false;
-        while (!moved) {
-            int x = random.nextInt(grid.getWidth());
-            int y = random.nextInt(grid.getHeight());
-
-            Tile target = grid.getTile(x, y);
-
-            if (!target.isRevealed()) {
-                handleRevealTile(x, y, opponent);
-                moved = true;
-            }
-        }
+    protected Tile calculateNextTarget() {
+        return pickFallbackUnrevealedTile(); //random choice but skips the ones that were revealde
     }
 }
