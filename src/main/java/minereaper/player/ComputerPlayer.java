@@ -1,22 +1,18 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Minereaper;
 import minereaper.Tile;
-import minereaper.powerup.IPowerUp;
-import org.slf4j.Logger;
 
 import java.util.*;
 
 public class ComputerPlayer extends Player {
     private static final Random random = new Random();
-    static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
     private static final String DEFAULT_COMPUTER_PLAYER_NAME = "Computa";
     private static final int UNEXPLORED_TILE_PLACEHOLDER = 100;
     private static final int REVEALED_TILE_MARKER = -1;
 
     private boolean firstTurn = true;
-    private List<Tile> revealedTiles = new ArrayList<>();
+    private final List<Tile> revealedTiles = new ArrayList<>();
     private final int[][] adjacentTiles;
 //            = new int[grid.getWidth()+1][grid.getHeight()+1]; //TODO: replace this w the actual grid size
     private Tile leastBombTile;
@@ -156,5 +152,27 @@ public class ComputerPlayer extends Player {
                 adjacentTiles[x][y] = val;
             }
         }
+    }
+
+    public void syncWithGrid() {
+        for (int[] row : adjacentTiles) {
+            Arrays.fill(row, UNEXPLORED_TILE_PLACEHOLDER);
+        }
+        revealedTiles.clear();
+
+        boolean anyRevealed = false;
+        for (int x = 0; x < grid.getWidth(); x++) {
+            for (int y = 0; y < grid.getHeight(); y++) {
+                Tile tile = grid.getTile(x, y);
+                if (tile.isRevealed() && !tile.isMine()) {
+                    anyRevealed = true;
+                    revealedTiles.add(tile);
+                    addAdjacentTiles(x, y);
+                }
+            }
+        }
+
+        firstTurn = !anyRevealed;
+        recomputeLeastBombTile();
     }
 }

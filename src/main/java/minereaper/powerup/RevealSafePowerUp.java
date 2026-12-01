@@ -7,6 +7,7 @@ import minereaper.player.Player;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -22,22 +23,25 @@ public class RevealSafePowerUp implements IPowerUp {
         return REVEAL_SAFE_AREA_NAME;
     }
 
-    // TODO: lowkey need to decompose
     @Override
-    public void execute(Player user, Player opponent) {
+    public PowerUpEvent execute(Player user, Player opponent) {
         Grid grid = user.getGrid();
         int numTilesToReveal = calculateNumTilesToReveal(grid);
 
         List<Tile> targets = selectSafeTilesToReveal(grid, numTilesToReveal);
-        int revealedCount = revealTiles(targets);
+        for (Tile tile : targets) {
+            tile.setIsRevealed(true);
+        }
 
-        logger.info(user.getName() + " used " + getName() + "! Uncovered " + revealedCount + " safe tiles.");
+        String message = user.getName() + " used " + getName() + "! Uncovered " + targets.size() + " safe tile(s).";
+        logger.info(message);
+
+        return new PowerUpEvent(user, opponent, getName(), grid, targets, message);
     }
 
     private int calculateNumTilesToReveal(Grid grid) {
         int totalNumOfTiles = grid.getWidth() * grid.getHeight();
-        int tilesToReveal = Math.max(MIN_TILES_TO_REVEAL, (int) (totalNumOfTiles * REVEAL_RATIO));
-        return tilesToReveal;
+        return Math.max(MIN_TILES_TO_REVEAL, (int) (totalNumOfTiles * REVEAL_RATIO));
     }
 
     private List<Tile> selectSafeTilesToReveal(Grid grid, int numTilesToReveal) {
@@ -50,15 +54,7 @@ public class RevealSafePowerUp implements IPowerUp {
                 }
             }
         }
+        Collections.shuffle(availableTiles, random);
         return availableTiles.subList(0, Math.min(numTilesToReveal, availableTiles.size()));
-    }
-
-    private int revealTiles(List<Tile> tiles) {
-        int count = 0;
-        for (Tile tile : tiles) {
-            tile.setIsRevealed(true);
-            count++;
-        }
-        return count;
     }
 }

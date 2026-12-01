@@ -23,77 +23,38 @@ public class HideTilesPowerUp implements IPowerUp{
         return OBSCURE_OPPONENT_TILES_NAME;
     }
 
-    // TODO: extend functionality once we have player input functionality so player can choose which tiles to hide
-    // TODO: also this power up is tweaking a little lowkey i need to debug this
-    // lowkey also need to decompose
     @Override
-    public void execute(Player user, Player opponent) {
-        execute(user, opponent, List.of());
-    }
-
-    public void execute(Player user, Player opponent, List<Tile> chosenTargets) {
+    public PowerUpEvent execute(Player user, Player opponent) {
         Grid opponentGrid = opponent.getGrid();
         int numTilesToHide = calculateNumTilesToHide(opponentGrid);
 
-        List<Tile> chosenTiles = selectTilesToHide(opponentGrid, chosenTargets, numTilesToHide);
-        int obscuredCount = hideTiles(chosenTiles);
+        List<Tile> chosenTiles = selectTilesToHide(opponentGrid, numTilesToHide);
+        for (Tile tile : chosenTiles) {
+            tile.setIsRevealed(false);
+        }
 
-        logger.info(user.getName() + " launched " + getName() + "! Hid " + obscuredCount + " tiles on " + opponent.getName() + "'s board.");
+        String message = user.getName() + " launched " + getName() + "! Hid " + chosenTiles.size() + " tile(s) on " + opponent.getName() + "'s board.";
+        logger.info(message);
+
+        return new PowerUpEvent(user, opponent, getName(), opponentGrid, chosenTiles, message);
     }
 
     private int calculateNumTilesToHide(Grid grid) {
         int totalNumOfTiles = grid.getWidth() * grid.getHeight();
-        int tilesToHide = Math.max(MIN_TILES_TO_HIDE, (int) (totalNumOfTiles * HIDE_RATIO));
-        return tilesToHide;
+        return Math.max(MIN_TILES_TO_HIDE, (int) (totalNumOfTiles * HIDE_RATIO));
     }
 
-    private List<Tile> selectTilesToHide(Grid grid, List<Tile> preferredTargets, int tilesToHide) {
-        List<Tile> availableTiles = collectHideableTiles(grid);
-        List<Tile> selected = new ArrayList<>();
-
-        if (preferredTargets != null) {
-            for (Tile target : preferredTargets) {
-                if (selected.size() >= tilesToHide) break;
-                if (isHideable(target) && !selected.contains(target)) {
-                    selected.add(target);
-                }
-            }
-        }
-
-        availableTiles.removeAll(selected);
-        Collections.shuffle(availableTiles, random);
-
-        for (Tile tile : availableTiles) {
-            if (selected.size() >= tilesToHide) break;
-            selected.add(tile);
-        }
-
-        return selected;
-    }
-
-    private List<Tile> collectHideableTiles(Grid grid) {
-        List<Tile> hideable = new ArrayList<>();
+    private List<Tile> selectTilesToHide(Grid grid, int tilesToHide) {
+        List<Tile> hideableTiles = new ArrayList<>();
         for (int x = 0; x < grid.getWidth(); x++) {
             for (int y = 0; y < grid.getHeight(); y++) {
                 Tile tile = grid.getTile(x, y);
-                if (isHideable(tile)) {
-                    hideable.add(tile);
+                if (tile != null && tile.isRevealed() && !tile.isMine()) {
+                    hideableTiles.add(tile);
                 }
             }
         }
-        return hideable;
-    }
-
-    private boolean isHideable(Tile tile) {
-        return tile != null && tile.isRevealed() && !tile.isMine();
-    }
-
-    private int hideTiles(List<Tile> tiles) {
-        int count = 0;
-        for (Tile tile : tiles) {
-            tile.setIsRevealed(false);
-            count++;
-        }
-        return count;
+        Collections.shuffle(hideableTiles, random);
+        return hideableTiles.subList(0, Math.min(tilesToHide, hideableTiles.size()));
     }
 }

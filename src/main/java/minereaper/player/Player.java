@@ -5,6 +5,8 @@ import minereaper.Minereaper;
 import minereaper.Tile;
 
 import minereaper.powerup.IPowerUp;
+import minereaper.powerup.PowerUpEvent;
+import minereaper.powerup.PowerUpListener;
 import org.slf4j.Logger;
 
 public abstract class Player {
@@ -13,10 +15,21 @@ public abstract class Player {
     protected final String name;
     protected boolean isDefeated = false;
     protected Grid grid;
+    private PowerUpListener powerUpListener;
+
+    private int[] lastMoveCoords = null;
 
     public Player(String name, Grid grid) {
         this.name = name;
         this.grid = grid;
+    }
+
+    public void setPowerUpListener(PowerUpListener powerUpListener) {
+        this.powerUpListener = powerUpListener;
+    }
+
+    public int[] getLastMoveCoords() {
+        return lastMoveCoords == null ? null : new int[]{lastMoveCoords[0], lastMoveCoords[1]};
     }
 
     public abstract void makeMove(Player opponent);
@@ -24,6 +37,7 @@ public abstract class Player {
     public void handleRevealTile(int x, int y, Player opponent) {
         if (isDefeated) return;
 
+        this.lastMoveCoords = new int[]{x, y};
         Tile target = grid.getTile(x, y);
         boolean safe = target.revealIsSafe();
 
@@ -40,8 +54,19 @@ public abstract class Player {
         logger.info(name + " revealed a safe tile at (" + x + ", " + y + ")");
         if (target.hasPowerUp()) {
             IPowerUp powerUp = target.getPowerUp();
-            powerUp.execute(this, opponent);
+            PowerUpEvent event = powerUp.execute(this, opponent);
             target.setPowerUp(null);
+
+            if (opponent instanceof ComputerPlayer comp && event.affectedGrid() == comp.getGrid()) {
+                comp.syncWithGrid();
+            }
+            if (this instanceof ComputerPlayer comp && event.affectedGrid() == comp.getGrid()) {
+                comp.syncWithGrid();
+            }
+
+            if (powerUpListener != null) {
+                powerUpListener.onPowerUpActivated(event);
+            }
         }
     }
 
