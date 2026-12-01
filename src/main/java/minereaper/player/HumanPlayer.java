@@ -45,24 +45,6 @@ public class HumanPlayer extends Player {
         }
     }
 
-    // placeholder before we can get user input - THIS WILL CHANGE EVENTUALLY SO IT'S NOT THE SAME AS COMPUTER PLAYER'S
-    public void handleRevealTile(int x, int y, Player opponent) {
-        Tile target = grid.getTile(x, y);
-        boolean safe = target.revealIsSafe();
-
-        if (!safe) {
-            isDefeated = true;
-            logger.info("KABOOM! " + name + " hit a mine at " + "(" + x + ", " + y + ").");
-        } else {
-            logger.info(name + " revealed a safe tile at (" + x + ", " + y + ").");
-            if (target.hasPowerUp()) {
-                IPowerUp powerUp = target.getPowerUp();
-                powerUp.execute(this, opponent);
-                target.setPowerUp(null);
-            }
-        }
-    }
-
     // TODO: this is a placeholder for the UI implementation
     private void userInputMove() {
         boolean validMove = false;

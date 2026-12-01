@@ -44,8 +44,21 @@ public class Minereaper {
 
     private void playTurn() {
         // this feels a little clumsy ngl - should try to fix
-        humanPlayer.makeMove(computerOpponent);
-        computerOpponent.makeMove(humanPlayer);
+        executeHumanTurn();
+        if (isOver()) return;
+        executeComputerTurn();
+    }
+
+    private void executeHumanTurn() {
+        if (!humanPlayer.isDefeated()) {
+            humanPlayer.makeMove(computerOpponent);
+        }
+    }
+
+    private void executeComputerTurn() {
+        if (!computerOpponent.isDefeated()) {
+            computerOpponent.makeMove(humanPlayer);
+        }
     }
 
     public Player getWinner() {

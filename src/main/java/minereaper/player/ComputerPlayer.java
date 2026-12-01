@@ -33,8 +33,10 @@ public class ComputerPlayer extends Player {
             makeFirstMove(opponent);
             return;
         }
-        handleRevealTile(leastBombTile, opponent);
-        addAdjacentTiles(leastBombTile.getxCoord(), leastBombTile.getyCoord());
+        int xCoord = leastBombTile.getxCoord();
+        int yCoord = leastBombTile.getyCoord();
+        handleRevealTile(xCoord, yCoord, opponent);
+        addAdjacentTiles(xCoord, yCoord);
         revealedTiles.add(leastBombTile);
         leastBombTile();
      }
@@ -42,7 +44,7 @@ public class ComputerPlayer extends Player {
     private void makeFirstMove(Player opponent) {
         int x = random.nextInt(grid.getWidth());
         int y = random.nextInt(grid.getHeight());
-        handleRevealTile(grid.getTile(x,y), opponent);
+        handleRevealTile(x, y, opponent);
         addAdjacentTiles(x,y);
         leastBombTile();
         firstTurn = false;
@@ -88,26 +90,6 @@ public class ComputerPlayer extends Player {
             }
             else {
                 adjacentTiles[x][y] = val;
-            }
-        }
-    }
-
-     // TODO: this should change with varying levels of computer difficulty
-    public void handleRevealTile(Tile target, Player opponent) {
-        boolean safe = target.revealIsSafe();
-        int x = target.getxCoord();
-        int y = target.getyCoord();
-        adjacentTiles[x][y] = -1;
-
-        if (!safe) {
-            isDefeated = true;
-            logger.info("KABOOM! " + name + " hit a mine at " + "(" + x + ", " + y + ").");
-        } else {
-            logger.info(name + " revealed a safe tile at (" + x + ", " + y + ").");
-            if (target.hasPowerUp()) {
-                IPowerUp powerUp = target.getPowerUp();
-                powerUp.execute(this, opponent);
-                target.setPowerUp(null);
             }
         }
     }
