@@ -1,7 +1,7 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
+import minereaper.player.MediumComputerPlayerStrategy;
+import minereaper.player.HumanPlayerStrategy;
 import minereaper.powerup.PowerUpFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -24,8 +24,8 @@ public class GridTest {
                 .createTiles(1, 1)
                 .addRandomlyDispersedMines(1)
                 .build();
-        ComputerPlayer computerPlayer = new ComputerPlayer(oneByOneGrid);
-        HumanPlayer humanPlayer = new HumanPlayer("Human", oneByOneGrid);
+        MediumComputerPlayerStrategy computerPlayer = new MediumComputerPlayerStrategy(oneByOneGrid);
+        HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Human", oneByOneGrid);
         humanPlayer.makeMove(computerPlayer);
         assertTrue(humanPlayer.isDefeated());
     }
@@ -36,8 +36,8 @@ public class GridTest {
                 .createTiles(2, 2)
                 .addRandomlyDispersedMines(1)
                 .build();
-        ComputerPlayer computerPlayer = new ComputerPlayer(oneByOneGrid);
-        HumanPlayer humanPlayer = new HumanPlayer("Human", oneByOneGrid);
+        MediumComputerPlayerStrategy computerPlayer = new MediumComputerPlayerStrategy(oneByOneGrid);
+        HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Human", oneByOneGrid);
         humanPlayer.makeMove(computerPlayer);
         String gridString = oneByOneGrid.toString();
         logger.info(gridString);

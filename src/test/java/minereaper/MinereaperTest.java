@@ -1,7 +1,8 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
+import minereaper.player.EasyComputerPlayerStrategy;
+import minereaper.player.MediumComputerPlayerStrategy;
+import minereaper.player.HumanPlayerStrategy;
 import minereaper.powerup.PowerUpFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -26,8 +27,8 @@ public class MinereaperTest {
                 .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(30))
                 .build();
 
-        HumanPlayer humanPlayer = new HumanPlayer("Bapple", humanPlayerGrid);
-        ComputerPlayer computerOpponent = new ComputerPlayer(computerOpponentGrid);
+        HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
+        EasyComputerPlayerStrategy computerOpponent = new EasyComputerPlayerStrategy(computerOpponentGrid);
         Minereaper minereaperGame = new Minereaper(humanPlayer, computerOpponent);
         minereaperGame.play();
         assert minereaperGame.isOver();
@@ -49,15 +50,15 @@ public class MinereaperTest {
                     .createBeginnerGrid()
                     .build();
 
-            HumanPlayer humanPlayer = new HumanPlayer("Bapple", humanPlayerGrid);
-            ComputerPlayer computerOpponent = new ComputerPlayer(computerOpponentGrid);
+            HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
+            MediumComputerPlayerStrategy computerOpponent = new MediumComputerPlayerStrategy(computerOpponentGrid);
             Minereaper game = new Minereaper(humanPlayer, computerOpponent);
 
             game.play();
 
             if (game.getWinner() == null) {
                 numTies++;
-            } else if (game.getWinner().getClass() == HumanPlayer.class) {
+            } else if (game.getWinner().getClass() == HumanPlayerStrategy.class) {
                 humanWins++;
             } else {
                 computerWins++;

@@ -3,7 +3,7 @@ package minereaper.powerup;
 import minereaper.Grid;
 import minereaper.Minereaper;
 import minereaper.Tile;
-import minereaper.player.Player;
+import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ public class RevealSafePowerUp implements IPowerUp {
 
     // TODO: lowkey need to decompose
     @Override
-    public void execute(Player user, Player opponent) {
+    public void execute(PlayerStrategy user, PlayerStrategy opponent) {
         Grid grid = user.getGrid();
         int numTilesToReveal = calculateNumTilesToReveal(grid);
 

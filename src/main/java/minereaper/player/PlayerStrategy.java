@@ -7,21 +7,24 @@ import minereaper.Tile;
 import minereaper.powerup.IPowerUp;
 import org.slf4j.Logger;
 
-public abstract class Player {
+import java.util.Random;
+
+public abstract class PlayerStrategy {
     private static final Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
+    protected static final Random random = new Random();
 
     protected final String name;
     protected boolean isDefeated = false;
     protected Grid grid;
 
-    public Player(String name, Grid grid) {
+    public PlayerStrategy(String name, Grid grid) {
         this.name = name;
         this.grid = grid;
     }
 
-    public abstract void makeMove(Player opponent);
+    public abstract void makeMove(PlayerStrategy opponent);
 
-    public void handleRevealTile(int x, int y, Player opponent) {
+    public void handleRevealTile(int x, int y, PlayerStrategy opponent) {
         if (isDefeated) return;
 
         Tile target = grid.getTile(x, y);
@@ -36,7 +39,7 @@ public abstract class Player {
         onSafeTileRevealed(x, y, target, opponent);
     }
 
-    protected void onSafeTileRevealed(int x, int y, Tile target, Player opponent) {
+    protected void onSafeTileRevealed(int x, int y, Tile target, PlayerStrategy opponent) {
         logger.info(name + " revealed a safe tile at (" + x + ", " + y + ")");
         if (target.hasPowerUp()) {
             IPowerUp powerUp = target.getPowerUp();

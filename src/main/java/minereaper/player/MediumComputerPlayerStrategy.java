@@ -3,13 +3,11 @@ package minereaper.player;
 import minereaper.Grid;
 import minereaper.Minereaper;
 import minereaper.Tile;
-import minereaper.powerup.IPowerUp;
 import org.slf4j.Logger;
 
 import java.util.*;
 
-public class ComputerPlayer extends Player {
-    private static final Random random = new Random();
+public class MediumComputerPlayerStrategy extends PlayerStrategy {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
     private static final String DEFAULT_COMPUTER_PLAYER_NAME = "Computa";
     private static final int UNEXPLORED_TILE_PLACEHOLDER = 100;
@@ -18,10 +16,9 @@ public class ComputerPlayer extends Player {
     private boolean firstTurn = true;
     private List<Tile> revealedTiles = new ArrayList<>();
     private final int[][] adjacentTiles;
-//            = new int[grid.getWidth()+1][grid.getHeight()+1]; //TODO: replace this w the actual grid size
     private Tile leastBombTile;
 
-    public ComputerPlayer(Grid grid) {
+    public MediumComputerPlayerStrategy(Grid grid) {
         super(DEFAULT_COMPUTER_PLAYER_NAME, grid);
         adjacentTiles = new int[grid.getWidth()][grid.getHeight()];
         for (int[] row : adjacentTiles) {
@@ -30,7 +27,7 @@ public class ComputerPlayer extends Player {
     }
 
     @Override
-    public void makeMove(Player opponent) {
+    public void makeMove(PlayerStrategy opponent) {
         if (isDefeated()) return;
 
         if (firstTurn) {
@@ -55,7 +52,7 @@ public class ComputerPlayer extends Player {
         recomputeLeastBombTile();
      }
 
-    private void makeFirstMove(Player opponent) {
+    private void makeFirstMove(PlayerStrategy opponent) {
         int x = random.nextInt(grid.getWidth());
         int y = random.nextInt(grid.getHeight());
         Tile firstTile = grid.getTile(x, y);

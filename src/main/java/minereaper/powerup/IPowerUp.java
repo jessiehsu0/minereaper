@@ -1,8 +1,8 @@
 package minereaper.powerup;
 
-import minereaper.player.Player;
+import minereaper.player.PlayerStrategy;
 
 public interface IPowerUp {
     String getName();
-    void execute(Player user, Player opponent);
+    void execute(PlayerStrategy user, PlayerStrategy opponent);
 }

@@ -3,7 +3,7 @@ package minereaper.powerup;
 import minereaper.Grid;
 import minereaper.Minereaper;
 import minereaper.Tile;
-import minereaper.player.Player;
+import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -27,11 +27,11 @@ public class HideTilesPowerUp implements IPowerUp{
     // TODO: also this power up is tweaking a little lowkey i need to debug this
     // lowkey also need to decompose
     @Override
-    public void execute(Player user, Player opponent) {
+    public void execute(PlayerStrategy user, PlayerStrategy opponent) {
         execute(user, opponent, List.of());
     }
 
-    public void execute(Player user, Player opponent, List<Tile> chosenTargets) {
+    public void execute(PlayerStrategy user, PlayerStrategy opponent, List<Tile> chosenTargets) {
         Grid opponentGrid = opponent.getGrid();
         int numTilesToHide = calculateNumTilesToHide(opponentGrid);
 

@@ -3,18 +3,17 @@ package minereaper.player;
 import minereaper.Grid;
 import minereaper.Minereaper;
 import minereaper.Tile;
-import minereaper.powerup.IPowerUp;
 import org.slf4j.Logger;
 
 import java.util.Random;
 import java.util.Scanner;
 
-public class HumanPlayer extends Player {
+public class HumanPlayerStrategy extends PlayerStrategy {
     private static final Random random = new Random();
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
     private final Scanner scanner = new Scanner(System.in);
 
-    public HumanPlayer(String name, Grid grid) {
+    public HumanPlayerStrategy(String name, Grid grid) {
         super(name, grid);
     }
 
@@ -27,7 +26,7 @@ public class HumanPlayer extends Player {
 
     // placeholder before we can get user input
     // also is making it mandatory for there to be an opponent to play a good design? idk bruh
-    public void makeMove(Player opponent) {
+    public void makeMove(PlayerStrategy opponent) {
         if (isDefeated()) return;
 
         boolean moved = false;

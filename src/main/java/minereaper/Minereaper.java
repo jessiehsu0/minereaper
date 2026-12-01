@@ -1,19 +1,19 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
-import minereaper.player.Player;
+import minereaper.player.MediumComputerPlayerStrategy;
+import minereaper.player.HumanPlayerStrategy;
+import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
 
 public class Minereaper {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
 
-    private final HumanPlayer humanPlayer;
-    private final ComputerPlayer computerOpponent;
+    private final HumanPlayerStrategy humanPlayer;
+    private final PlayerStrategy computerOpponent;
 
     private int turnCount = 0;
 
-    public Minereaper(HumanPlayer humanPlayer, ComputerPlayer computerOpponent) {
+    public Minereaper(HumanPlayerStrategy humanPlayer, PlayerStrategy computerOpponent) {
         this.humanPlayer = humanPlayer;
         this.computerOpponent = computerOpponent;
     }
@@ -61,7 +61,7 @@ public class Minereaper {
         }
     }
 
-    public Player getWinner() {
+    public PlayerStrategy getWinner() {
         if (computerOpponent.isDefeated() && !humanPlayer.isDefeated()) {
             return humanPlayer;
         } else if (humanPlayer.isDefeated() && !computerOpponent.isDefeated()) {
