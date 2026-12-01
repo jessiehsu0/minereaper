@@ -4,5 +4,5 @@ import minereaper.player.PlayerStrategy;
 
 public interface IPowerUp {
     String getName();
-    void execute(PlayerStrategy user, PlayerStrategy opponent);
+    PowerUpEvent execute(PlayerStrategy user, PlayerStrategy opponent);
 }

@@ -1,75 +1,103 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Minereaper;
 import minereaper.Tile;
-import org.slf4j.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
 
 public class HumanPlayerStrategy extends PlayerStrategy {
     private static final Random random = new Random();
-    static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
-    private final Scanner scanner = new Scanner(System.in);
+//    private final Scanner scanner = new Scanner(System.in);
+    private int[] pendingMove = null;
 
     public HumanPlayerStrategy(String name, Grid grid) {
         super(name, grid);
     }
 
-//    @Override
-    // this is what we'd actually use for user input
-//    public void makeMove() {
-//        if (isDefeated()) return;
-//        userInputMove();
-//    }
+    public void setPendingMove(int x, int y) {
+        this.pendingMove = new int[]{x, y};
+    }
 
-    // placeholder before we can get user input
-    // also is making it mandatory for there to be an opponent to play a good design? idk bruh
+    public void clearPendingMove() {
+        this.pendingMove = null;
+    }
+
+    public boolean hasPendingMove() {
+        return pendingMove != null;
+    }
+
+    @Override
     public void makeMove(PlayerStrategy opponent) {
         if (isDefeated()) return;
 
-        boolean moved = false;
-        while (!moved) {
-            int x = random.nextInt(grid.getWidth());
-            int y = random.nextInt(grid.getHeight());
+        if (pendingMove != null) {
+            int x = pendingMove[0];
+            int y = pendingMove[1];
+            pendingMove = null;
 
-            // need to fix this section cause wtf
             Tile target = grid.getTile(x, y);
-
-            if (!target.isRevealed()) {
+            if (!target.isRevealed() && !target.isFlagged()) {
                 handleRevealTile(x, y, opponent);
-                moved = true;
             }
+            return;
+        }
+
+        int[] fallback = pickRandomUnrevealedTile();
+        if (fallback != null) {
+            handleRevealTile(fallback[0], fallback[1], opponent);
         }
     }
 
-    // TODO: this is a placeholder for the UI implementation
-    private void userInputMove() {
-        boolean validMove = false;
-        while (!validMove) {
-            System.out.println(name + ", enter the X and Y coordinates of the tile you would like to reveal (e.g., 2 3): ");
-            try {
-                int x = scanner.nextInt();
-                int y = scanner.nextInt();
-
-                Tile target = grid.getTile(x, y);
-                if (target.isRevealed()) {
-                    System.out.println("This tile has already been revealed! Choose another.");
-                    continue;
+    private int[] pickRandomUnrevealedTile() {
+        List<int[]> unrevealed = new ArrayList<>();
+        for (int x = 0; x < grid.getWidth(); x++) {
+            for (int y = 0; y < grid.getHeight(); y++) {
+                Tile tile = grid.getTile(x, y);
+                if (!tile.isRevealed() && !tile.isFlagged()) {
+                    unrevealed.add(new int[]{x, y});
                 }
-
-                boolean safe = grid.revealIfTileIsSafe(x, y);
-                if (!safe) {
-                    isDefeated = true;
-                    System.out.println("BOOM! " + name + " hit a mine at " + "(" + x + ", " + y + ").");
-                } else {
-                    validMove = true;
-                }
-            } catch (Exception e) {
-                System.out.println("Invalid input. Please enter your desired coordinate in the following format: (x y).");
-                scanner.nextLine();
             }
         }
+        if (unrevealed.isEmpty()) {
+            for (int x = 0; x < grid.getWidth(); x++) {
+                for (int y = 0; y < grid.getHeight(); y++) {
+                    if (!grid.getTile(x, y).isRevealed()) {
+                        unrevealed.add(new int[]{x, y});
+                    }
+                }
+            }
+        }
+        if (unrevealed.isEmpty()) return null;
+        return unrevealed.get(random.nextInt(unrevealed.size()));
     }
+
+//    private void userInputMove() {
+//        boolean validMove = false;
+//        while (!validMove) {
+//            System.out.println(name + ", enter the X and Y coordinates of the tile you would like to reveal (e.g., 2 3): ");
+//            try {
+//                int x = scanner.nextInt();
+//                int y = scanner.nextInt();
+//
+//                Tile target = grid.getTile(x, y);
+//                if (target.isRevealed()) {
+//                    System.out.println("This tile has already been revealed! Choose another.");
+//                    continue;
+//                }
+//
+//                boolean safe = grid.revealIfTileIsSafe(x, y);
+//                if (!safe) {
+//                    isDefeated = true;
+//                    System.out.println("BOOM! " + name + " hit a mine at " + "(" + x + ", " + y + ").");
+//                } else {
+//                    validMove = true;
+//                }
+//            } catch (Exception e) {
+//                System.out.println("Invalid input. Please enter your desired coordinate in the following format: (x y).");
+//                scanner.nextLine();
+//            }
+//        }
+//    }
 }

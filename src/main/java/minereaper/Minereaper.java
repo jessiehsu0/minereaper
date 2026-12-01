@@ -5,11 +5,15 @@ import minereaper.player.HumanPlayerStrategy;
 import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Minereaper {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
 
     private final HumanPlayerStrategy humanPlayer;
     private final PlayerStrategy computerOpponent;
+    private final List<GameObserver> observers = new ArrayList<>();
 
     private int turnCount = 0;
 
@@ -43,7 +47,6 @@ public class Minereaper {
     }
 
     private void playTurn() {
-        // this feels a little clumsy ngl - should try to fix
         executeHumanTurn();
         if (isOver()) return;
         executeComputerTurn();
