@@ -1,7 +1,7 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
+import minereaper.player.MediumComputerPlayerStrategy;
+import minereaper.player.HumanPlayerStrategy;
 import minereaper.powerup.PowerUpFactory;
 import minereaper.ui.GameResetAction;
 import minereaper.ui.MinereaperFrame;
@@ -25,8 +25,8 @@ public class Main {
                 .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(4))
                 .build();
 
-        HumanPlayer human = new HumanPlayer("Player 1", humanGrid);
-        ComputerPlayer computer = new ComputerPlayer(computerGrid);
+        HumanPlayerStrategy human = new HumanPlayerStrategy("Player 1", humanGrid);
+        MediumComputerPlayerStrategy computer = new MediumComputerPlayerStrategy(computerGrid);
         ObservableMinereaper game = new ObservableMinereaper(human, computer);
 
         return new GameResetAction.GameSession(game, human, computer);

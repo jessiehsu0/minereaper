@@ -1,8 +1,6 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
-import minereaper.player.Player;
+import minereaper.player.*;
 import minereaper.powerup.PowerUpEvent;
 import minereaper.powerup.PowerUpListener;
 
@@ -11,11 +9,11 @@ import java.util.List;
 
 public class ObservableMinereaper extends Minereaper implements PowerUpListener {
     private final List<GameObserver> observers = new ArrayList<>();
-    private final HumanPlayer human;
-    private final ComputerPlayer computer;
+    private final HumanPlayerStrategy human;
+    private final MediumComputerPlayerStrategy computer;
     private boolean gameOverNotified = false;
 
-    public ObservableMinereaper(HumanPlayer humanPlayer, ComputerPlayer computerOpponent) {
+    public ObservableMinereaper(HumanPlayerStrategy humanPlayer, MediumComputerPlayerStrategy computerOpponent) {
         super(humanPlayer, computerOpponent);
         this.human = humanPlayer;
         this.computer = computerOpponent;
@@ -51,7 +49,7 @@ public class ObservableMinereaper extends Minereaper implements PowerUpListener 
         }
     }
 
-    private String formatMoveMessage(Player player, String fallbackLabel) {
+    private String formatMoveMessage(PlayerStrategy player, String fallbackLabel) {
         int[] coords = player.getLastMoveCoords();
         String location = (coords != null) ? "(" + coords[0] + ", " + coords[1] + ")" : fallbackLabel;
         if (player.isDefeated()) {
@@ -65,7 +63,7 @@ public class ObservableMinereaper extends Minereaper implements PowerUpListener 
             return;
         }
         gameOverNotified = true;
-        Player winner = getWinner();
+        PlayerStrategy winner = getWinner();
 
         String loserMessage = "";
         if (human.isDefeated() && computer.isDefeated()) {

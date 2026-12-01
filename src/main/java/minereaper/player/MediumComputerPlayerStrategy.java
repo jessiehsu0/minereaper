@@ -6,7 +6,6 @@ import minereaper.Tile;
 import java.util.*;
 
 public class MediumComputerPlayerStrategy extends PlayerStrategy {
-    private static final Random random = new Random();
     private static final String DEFAULT_COMPUTER_PLAYER_NAME = "Computa";
     private static final int UNEXPLORED_TILE_PLACEHOLDER = 100;
     private static final int REVEALED_TILE_MARKER = -1;

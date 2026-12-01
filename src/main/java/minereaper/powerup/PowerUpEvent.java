@@ -2,13 +2,13 @@ package minereaper.powerup;
 
 import minereaper.Grid;
 import minereaper.Tile;
-import minereaper.player.Player;
+import minereaper.player.PlayerStrategy;
 
 import java.util.List;
 
 public record PowerUpEvent(
-        Player user,
-        Player opponent,
+        PlayerStrategy user,
+        PlayerStrategy opponent,
         String powerUpName,
         Grid affectedGrid,
         List<Tile> affectedTiles,

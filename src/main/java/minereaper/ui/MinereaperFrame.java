@@ -1,9 +1,7 @@
 package minereaper.ui;
 
 import minereaper.*;
-import minereaper.player.ComputerPlayer;
-import minereaper.player.HumanPlayer;
-import minereaper.player.Player;
+import minereaper.player.*;
 import minereaper.powerup.PowerUpEvent;
 
 import javax.swing.*;
@@ -17,8 +15,8 @@ import javax.swing.border.Border;
 
 public class MinereaperFrame extends JFrame implements GameObserver {
     private ObservableMinereaper game;
-    private HumanPlayer human;
-    private ComputerPlayer computer;
+    private HumanPlayerStrategy human;
+    private MediumComputerPlayerStrategy computer;
     private Tile lastComputerPick = null;
     private final GameResetAction resetAction;
     private final JButton restartButton = new JButton("Restart");
@@ -44,8 +42,8 @@ public class MinereaperFrame extends JFrame implements GameObserver {
 
     public MinereaperFrame(
             ObservableMinereaper game,
-            HumanPlayer human,
-            ComputerPlayer computer,
+            HumanPlayerStrategy human,
+            MediumComputerPlayerStrategy computer,
             GameResetAction resetAction
     ) {
         super("Minereaper");
@@ -296,7 +294,7 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     }
 
     @Override
-    public void onGameOver(Minereaper game, Player winner, String summaryMessage) {
+    public void onGameOver(Minereaper game, PlayerStrategy winner, String summaryMessage) {
         SwingUtilities.invokeLater(() -> {
             refreshBoards();
             statusLabel.setText(summaryMessage);

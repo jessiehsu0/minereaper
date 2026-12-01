@@ -9,8 +9,11 @@ import minereaper.powerup.PowerUpEvent;
 import minereaper.powerup.PowerUpListener;
 import org.slf4j.Logger;
 
+import java.util.Random;
+
 public abstract class PlayerStrategy {
     private static final Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
+    protected static final Random random = new Random();
 
     protected final String name;
     protected boolean isDefeated = false;
@@ -57,13 +60,13 @@ public abstract class PlayerStrategy {
             PowerUpEvent event = powerUp.execute(this, opponent);
             target.setPowerUp(null);
 
-            if (opponent instanceof ComputerPlayerStra comp && event.affectedGrid() == comp.getGrid()) {
+            if (opponent instanceof MediumComputerPlayerStrategy comp && event.affectedGrid() == comp.getGrid()) {
                 comp.syncWithGrid();
             }
-            if (this instanceof ComputerPlayer comp && event.affectedGrid() == comp.getGrid()) {
+            if (this instanceof MediumComputerPlayerStrategy comp && event.affectedGrid() == comp.getGrid()) {
                 comp.syncWithGrid();
             }
-            //LOCK IN HERE FIX IT
+            //TODO: REMEMBER TO FIX THIS
 
             if (powerUpListener != null) {
                 powerUpListener.onPowerUpActivated(event);
