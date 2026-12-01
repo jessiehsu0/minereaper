@@ -13,6 +13,8 @@ public class ComputerPlayer extends Player {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
     private static final String DEFAULT_COMPUTER_PLAYER_NAME = "Computa";
     private static final int UNEXPLORED_TILE_PLACEHOLDER = 100;
+    private static final int REVEALED_TILE_MARKER = -1;
+
     private boolean firstTurn = true;
     private List<Tile> revealedTiles = new ArrayList<>();
     private final int[][] adjacentTiles;
@@ -27,28 +29,90 @@ public class ComputerPlayer extends Player {
         }
     }
 
+    @Override
     public void makeMove(Player opponent) {
         if (isDefeated()) return;
+
         if (firstTurn) {
             makeFirstMove(opponent);
             return;
         }
+
+        Tile target = calculateNextTarget();
+        if (target == null) return;
+
         int xCoord = leastBombTile.getxCoord();
         int yCoord = leastBombTile.getyCoord();
+
         handleRevealTile(xCoord, yCoord, opponent);
+        if (isDefeated()) return;
+
+        adjacentTiles[xCoord][yCoord] = REVEALED_TILE_MARKER;
         addAdjacentTiles(xCoord, yCoord);
-        revealedTiles.add(leastBombTile);
-        leastBombTile();
+        if (!revealedTiles.contains(target)) {
+            revealedTiles.add(target);
+        }
+        recomputeLeastBombTile();
      }
 
     private void makeFirstMove(Player opponent) {
         int x = random.nextInt(grid.getWidth());
         int y = random.nextInt(grid.getHeight());
+        Tile firstTile = grid.getTile(x, y);
+
         handleRevealTile(x, y, opponent);
-        addAdjacentTiles(x,y);
-        leastBombTile();
         firstTurn = false;
-        revealedTiles.add(grid.getTile(x, y));
+        if (isDefeated()) return;
+
+        adjacentTiles[x][y] = REVEALED_TILE_MARKER;
+        if (!revealedTiles.contains(firstTile)) {
+            revealedTiles.add(firstTile);
+        }
+        addAdjacentTiles(x,y);
+        recomputeLeastBombTile();
+    }
+
+    private Tile calculateNextTarget() {
+        if (leastBombTile != null && !leastBombTile.isRevealed()) {
+            return leastBombTile;
+        }
+
+        recomputeLeastBombTile();
+        if (leastBombTile != null && !leastBombTile.isRevealed()) {
+            return leastBombTile;
+        }
+
+        return pickFallbackUnrevealedTile();
+    }
+
+    private void recomputeLeastBombTile() {
+        leastBombTile = null;
+        int lowestRiskScore = UNEXPLORED_TILE_PLACEHOLDER;
+
+        for (int x = 0; x < grid.getWidth(); x++) {
+            for (int y = 0; y < grid.getHeight(); y++) {
+                Tile tile = grid.getTile(x, y);
+                int score = adjacentTiles[x][y];
+                if (!tile.isRevealed() && score >= 0 && score < lowestRiskScore) {
+                    lowestRiskScore = score;
+                    leastBombTile = tile;
+                }
+            }
+        }
+    }
+
+    private Tile pickFallbackUnrevealedTile() {
+        List<Tile> availableTiles = new ArrayList<>();
+        for (int x = 0; x < grid.getWidth(); x++) {
+            for (int y = 0; y < grid.getHeight(); y++) {
+                Tile tile = grid.getTile(x, y);
+                if (!tile.isRevealed()) {
+                    availableTiles.add(tile);
+                }
+            }
+        }
+        if (availableTiles.isEmpty()) return null;
+        return availableTiles.get(random.nextInt(availableTiles.size()));
     }
 
     private void leastBombTile() {
