@@ -1,9 +1,6 @@
 package minereaper;
 
-import minereaper.player.ComputerPlayerStrategy;
-import minereaper.player.EasyComputerPlayerStrategy;
-import minereaper.player.HardComputerPlayerStrategy;
-import minereaper.player.MediumComputerPlayerStrategy;
+import minereaper.player.*;
 
 public enum Difficulty {
     EASY("Easy", 9, 9, 10, 2),
@@ -15,6 +12,7 @@ public enum Difficulty {
     private final int height;
     private final int mineCount;
     private final int powerUpsPerType;
+    private static final PlayerStrategyFactory playerStrategyFactory = new PlayerStrategyFactory();
 
     Difficulty(String label, int width, int height, int mineCount, int powerUpsPerType) {
         this.label = label;
@@ -46,9 +44,9 @@ public enum Difficulty {
 
     public ComputerPlayerStrategy createComputerStrategy(Grid computerGrid) {
         return switch (this) {
-            case EASY -> new EasyComputerPlayerStrategy(computerGrid);
-            case MEDIUM -> new MediumComputerPlayerStrategy(computerGrid);
-            case HARD -> new HardComputerPlayerStrategy(computerGrid);
+            case EASY -> playerStrategyFactory.createEasyComputerPlayerStrategy(computerGrid);
+            case MEDIUM -> playerStrategyFactory.createMediumComputerPlayerStrategy(computerGrid);
+            case HARD -> playerStrategyFactory.createHardComputerPlayerStrategy(computerGrid);
         };
     }
 

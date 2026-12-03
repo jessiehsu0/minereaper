@@ -10,13 +10,13 @@ import java.util.List;
 public class Minereaper {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
 
-    private final HumanPlayerStrategy humanPlayer;
+    private final PlayerStrategy humanPlayer;
     private final PlayerStrategy computerOpponent;
     private final List<GameObserver> observers = new ArrayList<>();
 
     private int turnCount = 0;
 
-    public Minereaper(HumanPlayerStrategy humanPlayer, PlayerStrategy computerOpponent) {
+    public Minereaper(PlayerStrategy humanPlayer, PlayerStrategy computerOpponent) {
         this.humanPlayer = humanPlayer;
         this.computerOpponent = computerOpponent;
     }

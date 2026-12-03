@@ -1,7 +1,6 @@
 package minereaper;
 
-import minereaper.player.MediumComputerPlayerStrategy;
-import minereaper.player.HumanPlayerStrategy;
+import minereaper.player.*;
 import minereaper.powerup.PowerUpFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -17,6 +16,7 @@ public class GridTest {
 
     private final TileFactory tileFactory = new TileFactory();
     private final PowerUpFactory powerUpFactory = new PowerUpFactory();
+    private static final PlayerStrategyFactory playerStrategyFactory = new PlayerStrategyFactory();
 
     @Test
     void testPlayerDefeatedOnHitMine() {
@@ -24,8 +24,8 @@ public class GridTest {
                 .createTiles(1, 1)
                 .addRandomlyDispersedMines(1)
                 .build();
-        MediumComputerPlayerStrategy computerPlayer = new MediumComputerPlayerStrategy(oneByOneGrid);
-        HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Human", oneByOneGrid);
+        ComputerPlayerStrategy computerPlayer = playerStrategyFactory.createMediumComputerPlayerStrategy(oneByOneGrid);
+        PlayerStrategy humanPlayer = playerStrategyFactory.createHumanPlayerStrategy("Human", oneByOneGrid);
         humanPlayer.makeMove(computerPlayer);
         assertTrue(humanPlayer.isDefeated());
     }

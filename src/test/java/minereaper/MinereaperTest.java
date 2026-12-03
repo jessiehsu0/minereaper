@@ -10,6 +10,7 @@ public class MinereaperTest {
 
     private final TileFactory tileFactory = new TileFactory();
     private final PowerUpFactory powerUpFactory = new PowerUpFactory();
+    private static final PlayerStrategyFactory playerStrategyFactory = new PlayerStrategyFactory();
 
     @Test
     void testGame() {
@@ -48,8 +49,8 @@ public class MinereaperTest {
                     .createBeginnerGrid()
                     .build();
 
-            HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
-            ComputerPlayerStrategy computerOpponent = new MediumComputerPlayerStrategy(computerOpponentGrid);
+            PlayerStrategy humanPlayer = playerStrategyFactory.createHumanPlayerStrategy("Bapple", humanPlayerGrid);
+            ComputerPlayerStrategy computerOpponent = playerStrategyFactory.createMediumComputerPlayerStrategy(computerOpponentGrid);
             Minereaper game = new Minereaper(humanPlayer, computerOpponent);
 
             game.play();
