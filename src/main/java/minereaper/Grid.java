@@ -150,9 +150,9 @@ public class Grid {
 
         public GridBuilder createNxMGridWithMines(int n, int m, int numMines) { return createTiles(n, m).addRandomlyDispersedMines(numMines); }
 
-        public GridBuilder createBeginnerGrid() { return createNxMGridWithMines(9, 9, 10); }
-        public GridBuilder createIntermediateGrid() { return createNxMGridWithMines(16, 16, 40); }
-        public GridBuilder createExpertGrid() { return createNxMGridWithMines(30, 16, 99); }
+        public GridBuilder createBeginnerGrid() { return createNxMGridWithMines(8, 8, 9); }
+        public GridBuilder createIntermediateGrid() { return createNxMGridWithMines(12, 12, 26); }
+        public GridBuilder createExpertGrid() { return createNxMGridWithMines(16, 12, 39); }
 
         public GridBuilder createTiles(int width, int height) {
             Tile[][] tileGrid = new Tile[width][height];

@@ -15,9 +15,8 @@ public class Main {
             PowerUpFactory powerUpFactory,
             Difficulty difficulty
     ) {
-        return Grid.newGridBuilder(tileFactory)
-                .createNxMGridWithMines(difficulty.getWidth(), difficulty.getHeight(), difficulty.getMineCount())
-                .addRandomlyDispersedPowerUps(powerUpFactory.createRevealSafePowerUps(difficulty.getPowerUpsPerType()))
+        Grid.GridBuilder difficultyGridBuilder = difficulty.applyPreset(Grid.newGridBuilder(tileFactory));
+        return difficultyGridBuilder.addRandomlyDispersedPowerUps(powerUpFactory.createRevealSafePowerUps(difficulty.getPowerUpsPerType()))
                 .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(difficulty.getPowerUpsPerType()))
                 .build();
     }

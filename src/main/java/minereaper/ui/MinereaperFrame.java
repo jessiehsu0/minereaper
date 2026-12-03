@@ -19,6 +19,7 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     private HumanPlayerStrategy human;
     private ComputerPlayerStrategy computer;
     private Difficulty currentDifficulty = Difficulty.EASY;
+    private JLabel computerBoardLabel;
     private Tile lastComputerPick = null;
     private final GameResetAction resetAction;
     private final JButton restartButton = new JButton("Restart");
@@ -71,13 +72,15 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     }
 
     private JPanel buildTopBar() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 8));
-        panel.add(statusLabel);
-        panel.add(new JLabel("Difficulty:"));
-        panel.add(difficultyComboBox);
-        panel.add(flagModeCheckBox);
-        panel.add(debugViewCheckBox);
-        panel.add(restartButton);
+        JPanel topBar = new JPanel(new BorderLayout(8, 4));
+        topBar.setBorder(BorderFactory.createEmptyBorder(6, 12, 0, 12));
+
+        JPanel controlsRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 4));
+        controlsRow.add(new JLabel("Difficulty:"));
+        controlsRow.add(difficultyComboBox);
+        controlsRow.add(flagModeCheckBox);
+        controlsRow.add(debugViewCheckBox);
+        controlsRow.add(restartButton);
 
         difficultyComboBox.addActionListener(e -> {
             Difficulty selected = (Difficulty) difficultyComboBox.getSelectedItem();
@@ -89,7 +92,10 @@ public class MinereaperFrame extends JFrame implements GameObserver {
 
         debugViewCheckBox.addActionListener(_ -> refreshBoards());
         restartButton.addActionListener(_ -> restartGame());
-        return panel;
+
+        topBar.add(controlsRow, BorderLayout.NORTH);
+        topBar.add(statusLabel, BorderLayout.SOUTH);
+        return topBar;
     }
 
     private JPanel buildBoardsPanel() {
@@ -102,7 +108,8 @@ public class MinereaperFrame extends JFrame implements GameObserver {
         leftWrapper.add(humanGridPanel, BorderLayout.CENTER);
 
         JPanel rightWrapper = new JPanel(new BorderLayout(0, 6));
-        rightWrapper.add(new JLabel(computer.getName() + "'s Board", SwingConstants.CENTER), BorderLayout.NORTH);
+        computerBoardLabel = new JLabel(computer.getName() + "'s Board", SwingConstants.CENTER);
+        rightWrapper.add(computerBoardLabel, BorderLayout.NORTH);
         computerGridPanel = new JPanel();
         rightWrapper.add(computerGridPanel, BorderLayout.CENTER);
 
@@ -199,6 +206,8 @@ public class MinereaperFrame extends JFrame implements GameObserver {
         this.computer = nextSession.computer();
         this.game.addObserver(this);
 
+        computerBoardLabel.setText(computer.getName() + "'s Board");
+
         highlightedHumanTiles.clear();
         highlightedComputerTiles.clear();
         lastComputerPick = null;
@@ -277,17 +286,26 @@ public class MinereaperFrame extends JFrame implements GameObserver {
             refreshBoards();
 
             if (!observedGame.isOver()) {
-                if (eventMessage != null && eventMessage.contains("KABOOM!")) {
-                    statusLabel.setText(eventMessage);
+                if (eventMessage != null && !eventMessage.isBlank()) {
+                    if (eventMessage.contains("BOOM!") || eventMessage.contains("KABOOM!") || !statusLabel.getText().startsWith("[POWER-UP]")) {
+                        setStatus(eventMessage);
+                    }
                 } else if (!statusLabel.getText().startsWith("[POWER-UP]")) {
-                    statusLabel.setText("Your turn — click a tile on your board");
+                    setStatus("Your turn — click a tile on your board");
                 }
             }
 
             if (eventMessage != null && !eventMessage.isBlank()) {
                 logArea.append(eventMessage + "\n");
+                logArea.setCaretPosition(logArea.getDocument().getLength());
             }
         });
+    }
+
+    private void setStatus(String text) {
+        statusLabel.setText(text);
+        statusLabel.revalidate();
+        statusLabel.repaint();
     }
 
     @Override

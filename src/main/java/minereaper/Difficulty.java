@@ -3,22 +3,16 @@ package minereaper;
 import minereaper.player.*;
 
 public enum Difficulty {
-    EASY("Easy", 9, 9, 10, 2),
-    MEDIUM("Medium", 12, 12, 22, 4),
-    HARD("Hard", 16, 16, 45, 6);
+    EASY("Easy", 2),
+    MEDIUM("Medium", 4),
+    HARD("Hard", 6);
 
     private final String label;
-    private final int width;
-    private final int height;
-    private final int mineCount;
     private final int powerUpsPerType;
     private static final PlayerStrategyFactory playerStrategyFactory = new PlayerStrategyFactory();
 
-    Difficulty(String label, int width, int height, int mineCount, int powerUpsPerType) {
+    Difficulty(String label, int powerUpsPerType) {
         this.label = label;
-        this.width = width;
-        this.height = height;
-        this.mineCount = mineCount;
         this.powerUpsPerType = powerUpsPerType;
     }
 
@@ -26,20 +20,16 @@ public enum Difficulty {
         return label;
     }
 
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
-    }
-
-    public int getMineCount() {
-        return mineCount;
-    }
-
     public int getPowerUpsPerType() {
         return powerUpsPerType;
+    }
+
+    public Grid.GridBuilder applyPreset(Grid.GridBuilder builder) {
+        return switch (this) {
+            case EASY -> builder.createBeginnerGrid();
+            case MEDIUM -> builder.createIntermediateGrid();
+            case HARD -> builder.createExpertGrid();
+        };
     }
 
     public ComputerPlayerStrategy createComputerStrategy(Grid computerGrid) {
