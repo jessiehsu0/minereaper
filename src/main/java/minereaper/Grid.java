@@ -1,8 +1,8 @@
 package minereaper;
 
 import minereaper.powerup.IPowerUp;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import minereaper.tile.Tile;
+import minereaper.tile.TileFactory;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -94,7 +94,6 @@ public class Grid {
         current.setNumOfAdjacentMines(mineCount);
     }
 
-    // TODO: this'll be of more use when the actual UI comes into play
     public void toggleFlagTile(int x, int y) {
         validateCoordinates(x, y);
         tiles[x][y].toggleFlag();
@@ -144,8 +143,6 @@ public class Grid {
     }
 
     public static class GridBuilder {
-        static Logger logger = LoggerFactory.getLogger(GridBuilder.class);
-
         private final TileFactory tileFactory;
         final Grid grid = new Grid();
 

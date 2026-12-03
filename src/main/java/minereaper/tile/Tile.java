@@ -1,4 +1,4 @@
-package minereaper;
+package minereaper.tile;
 
 import minereaper.powerup.HideTilesPowerUp;
 import minereaper.powerup.IPowerUp;
@@ -11,8 +11,8 @@ public class Tile {
     private boolean isRevealed = false;
     private boolean isFlagged = false;
     private int numOfAdjacentMines = INITIAL_NUM_OF_ADJACENT_MINES;
-    private int xCoord;
-    private int yCoord;
+    private final int xCoord;
+    private final int yCoord;
 
     private IPowerUp powerUp = null;
 
@@ -77,11 +77,10 @@ public class Tile {
 
     public boolean isRevealed() { return isRevealed; }
 
-    // idk this feels weird because why are we allowing ppl to set isMine after instantiation?
-    void setIsMine(boolean isMine) { this.isMine = isMine; }
+    public void setIsMine(boolean isMine) { this.isMine = isMine; }
     public void setIsRevealed(boolean isRevealed) { this.isRevealed = isRevealed; }
     public boolean isMine() { return isMine; }
 
     public int getAdjacentMines() { return numOfAdjacentMines; }
-    void setNumOfAdjacentMines(int adjacentMines) { numOfAdjacentMines = adjacentMines; }
+    public void setNumOfAdjacentMines(int adjacentMines) { numOfAdjacentMines = adjacentMines; }
 }

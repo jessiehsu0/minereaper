@@ -2,6 +2,7 @@ package minereaper;
 
 import minereaper.player.*;
 import minereaper.powerup.PowerUpFactory;
+import minereaper.tile.TileFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 

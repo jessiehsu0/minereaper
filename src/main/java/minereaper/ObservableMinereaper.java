@@ -7,13 +7,13 @@ import minereaper.powerup.PowerUpListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ObservableMinereaper extends Minereaper implements PowerUpListener {
+public class ObservableMinereaper extends Minereaper implements PowerUpListener, IGame {
     private final List<GameObserver> observers = new ArrayList<>();
-    private final HumanPlayerStrategy human;
+    private final PlayerStrategy human;
     private final ComputerPlayerStrategy computer;
     private boolean gameOverNotified = false;
 
-    public ObservableMinereaper(HumanPlayerStrategy humanPlayer, ComputerPlayerStrategy computerOpponent) {
+    public ObservableMinereaper(PlayerStrategy humanPlayer, ComputerPlayerStrategy computerOpponent) {
         super(humanPlayer, computerOpponent);
         this.human = humanPlayer;
         this.computer = computerOpponent;
@@ -44,7 +44,7 @@ public class ObservableMinereaper extends Minereaper implements PowerUpListener 
     }
 
     public void notifyPowerUpActivated(PowerUpEvent event) {
-        for (GameObserver observer : List.copyOf(observers)) {
+        for (GameObserver observer : observers) {
             observer.onPowerUpActivated(this, event);
         }
     }

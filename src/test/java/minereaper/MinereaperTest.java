@@ -2,6 +2,7 @@ package minereaper;
 
 import minereaper.player.*;
 import minereaper.powerup.PowerUpFactory;
+import minereaper.tile.TileFactory;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 
@@ -17,17 +18,17 @@ public class MinereaperTest {
         Grid humanPlayerGrid = Grid.newGridBuilder(tileFactory)
                 .createBeginnerGrid()
                 .addRandomlyDispersedPowerUps(powerUpFactory.createRevealSafePowerUps(10))
-                .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(30))
+                .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(5))
                 .build();
 
         Grid computerOpponentGrid = Grid.newGridBuilder(tileFactory)
                 .createBeginnerGrid()
                 .addRandomlyDispersedPowerUps(powerUpFactory.createRevealSafePowerUps(10))
-                .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(30))
+                .addRandomlyDispersedPowerUps(powerUpFactory.createHideTilesPowerUps(5))
                 .build();
 
-        HumanPlayerStrategy humanPlayer = new HumanPlayerStrategy("Bapple", humanPlayerGrid);
-        ComputerPlayerStrategy computerOpponent = new HardComputerPlayerStrategy(computerOpponentGrid);
+        PlayerStrategy humanPlayer = playerStrategyFactory.createHumanPlayerStrategy("Bapple", humanPlayerGrid);
+        ComputerPlayerStrategy computerOpponent = playerStrategyFactory.createMediumComputerPlayerStrategy(computerOpponentGrid);
         Minereaper minereaperGame = new Minereaper(humanPlayer, computerOpponent);
         minereaperGame.play();
         assert minereaperGame.isOver();

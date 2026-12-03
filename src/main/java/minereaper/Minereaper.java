@@ -1,18 +1,13 @@
 package minereaper;
 
-import minereaper.player.HumanPlayerStrategy;
 import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class Minereaper {
     static Logger logger = org.slf4j.LoggerFactory.getLogger(Minereaper.class);
 
     private final PlayerStrategy humanPlayer;
     private final PlayerStrategy computerOpponent;
-    private final List<GameObserver> observers = new ArrayList<>();
 
     private int turnCount = 0;
 

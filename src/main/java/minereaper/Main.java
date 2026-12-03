@@ -1,9 +1,9 @@
 package minereaper;
 
 import minereaper.player.ComputerPlayerStrategy;
-import minereaper.player.MediumComputerPlayerStrategy;
 import minereaper.player.HumanPlayerStrategy;
 import minereaper.powerup.PowerUpFactory;
+import minereaper.tile.TileFactory;
 import minereaper.ui.GameResetAction;
 import minereaper.ui.MinereaperFrame;
 

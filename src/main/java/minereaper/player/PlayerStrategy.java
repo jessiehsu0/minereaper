@@ -2,7 +2,7 @@ package minereaper.player;
 
 import minereaper.Grid;
 import minereaper.Minereaper;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 
 import minereaper.powerup.IPowerUp;
 import minereaper.powerup.PowerUpEvent;

@@ -1,7 +1,7 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -9,7 +9,6 @@ import java.util.List;
 
 public abstract class ComputerPlayerStrategy extends PlayerStrategy {
     protected static final int UNEXPLORED_TILE_PLACEHOLDER = 100;
-    protected static final int REVEALED_TILE_MARKER = -1;
     protected static final int KNOWN_MINE = -2;
     protected static final int KNOWN_SAFE = -3;
 

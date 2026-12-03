@@ -1,7 +1,7 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,13 +20,13 @@ public class HumanPlayerStrategy extends PlayerStrategy {
         this.pendingMove = new int[]{x, y};
     }
 
-    public void clearPendingMove() {
-        this.pendingMove = null;
-    }
-
-    public boolean hasPendingMove() {
-        return pendingMove != null;
-    }
+//    public void clearPendingMove() {
+//        this.pendingMove = null;
+//    }
+//
+//    public boolean hasPendingMove() {
+//        return pendingMove != null;
+//    }
 
     @Override
     public void makeMove(PlayerStrategy opponent) {
@@ -72,32 +72,4 @@ public class HumanPlayerStrategy extends PlayerStrategy {
         if (unrevealed.isEmpty()) return null;
         return unrevealed.get(random.nextInt(unrevealed.size()));
     }
-
-//    private void userInputMove() {
-//        boolean validMove = false;
-//        while (!validMove) {
-//            System.out.println(name + ", enter the X and Y coordinates of the tile you would like to reveal (e.g., 2 3): ");
-//            try {
-//                int x = scanner.nextInt();
-//                int y = scanner.nextInt();
-//
-//                Tile target = grid.getTile(x, y);
-//                if (target.isRevealed()) {
-//                    System.out.println("This tile has already been revealed! Choose another.");
-//                    continue;
-//                }
-//
-//                boolean safe = grid.revealIfTileIsSafe(x, y);
-//                if (!safe) {
-//                    isDefeated = true;
-//                    System.out.println("BOOM! " + name + " hit a mine at " + "(" + x + ", " + y + ").");
-//                } else {
-//                    validMove = true;
-//                }
-//            } catch (Exception e) {
-//                System.out.println("Invalid input. Please enter your desired coordinate in the following format: (x y).");
-//                scanner.nextLine();
-//            }
-//        }
-//    }
 }

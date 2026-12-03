@@ -1,8 +1,8 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Tile;
-import minereaper.TileFactory;
+import minereaper.tile.Tile;
+import minereaper.tile.TileFactory;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static minereaper.player.ComputerPlayerStrategy.KNOWN_SAFE;

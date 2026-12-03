@@ -1,7 +1,7 @@
 package minereaper.powerup;
 
 import minereaper.Grid;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 import minereaper.player.PlayerStrategy;
 
 import java.util.List;

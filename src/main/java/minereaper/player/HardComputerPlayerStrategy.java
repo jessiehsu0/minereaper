@@ -1,7 +1,7 @@
 package minereaper.player;
 
 import minereaper.Grid;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 
 import java.util.ArrayList;
 import java.util.List;

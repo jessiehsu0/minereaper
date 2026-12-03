@@ -3,6 +3,7 @@ package minereaper.ui;
 import minereaper.*;
 import minereaper.player.*;
 import minereaper.powerup.PowerUpEvent;
+import minereaper.tile.Tile;
 
 import javax.swing.*;
 import java.awt.*;

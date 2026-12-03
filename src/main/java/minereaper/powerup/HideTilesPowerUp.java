@@ -2,7 +2,7 @@ package minereaper.powerup;
 
 import minereaper.Grid;
 import minereaper.Minereaper;
-import minereaper.Tile;
+import minereaper.tile.Tile;
 import minereaper.player.PlayerStrategy;
 import org.slf4j.Logger;
 
