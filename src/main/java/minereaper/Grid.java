@@ -123,7 +123,7 @@ public class Grid {
         int mineCount = 0;
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
-                if (tiles[row][col].isMine()) {
+                if (tiles[col][row].isMine()) {
                     mineCount++;
                 }
             }
@@ -135,7 +135,7 @@ public class Grid {
         int powerUpCount = 0;
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
-                if (tiles[row][col].hasPowerUp()) {
+                if (tiles[col][row].hasPowerUp()) {
                     powerUpCount++;
                 }
             }
@@ -170,6 +170,20 @@ public class Grid {
             grid.height = height;
             grid.tiles = tileGrid;
 
+            return this;
+        }
+
+        public GridBuilder addMineAt(int x, int y) {
+            Tile tile = grid.getTile(x, y);
+
+            if (tile.isMine()) {
+                throw new IllegalStateException("There is already a mine at (" + x + ", " + y + ")");
+            }
+            if (tile.hasPowerUp()) {
+                throw new IllegalStateException("Cannot place a mine on a power-up at (" + x + ", " + y + ")");
+            }
+
+            tile.setIsMine(true);
             return this;
         }
 
