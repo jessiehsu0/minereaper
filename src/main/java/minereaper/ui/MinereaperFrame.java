@@ -17,11 +17,13 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     private ObservableMinereaper game;
     private HumanPlayerStrategy human;
     private ComputerPlayerStrategy computer;
+    private Difficulty currentDifficulty = Difficulty.EASY;
     private Tile lastComputerPick = null;
     private final GameResetAction resetAction;
     private final JButton restartButton = new JButton("Restart");
 
     private final JLabel statusLabel = new JLabel("Your turn — click a tile on your board");
+    private final JComboBox<Difficulty> difficultyComboBox = new JComboBox<>(Difficulty.values());
     private final JTextArea logArea = new JTextArea(7, 50);
     private final JCheckBox flagModeCheckBox = new JCheckBox("Flag Mode");
     private final JCheckBox debugViewCheckBox = new JCheckBox("Debug View");
@@ -70,9 +72,19 @@ public class MinereaperFrame extends JFrame implements GameObserver {
     private JPanel buildTopBar() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 8));
         panel.add(statusLabel);
+        panel.add(new JLabel("Difficulty:"));
+        panel.add(difficultyComboBox);
         panel.add(flagModeCheckBox);
         panel.add(debugViewCheckBox);
         panel.add(restartButton);
+
+        difficultyComboBox.addActionListener(e -> {
+            Difficulty selected = (Difficulty) difficultyComboBox.getSelectedItem();
+            if (selected != null && selected != currentDifficulty) {
+                currentDifficulty = selected;
+                restartGame();
+            }
+        });
 
         debugViewCheckBox.addActionListener(_ -> refreshBoards());
         restartButton.addActionListener(_ -> restartGame());
@@ -180,7 +192,7 @@ public class MinereaperFrame extends JFrame implements GameObserver {
 
         this.game.removeObserver(this);
 
-        GameResetAction.GameSession nextSession = resetAction.createNewGame();
+        GameResetAction.GameSession nextSession = resetAction.createNewGame(currentDifficulty);
         this.game = nextSession.game();
         this.human = nextSession.human();
         this.computer = nextSession.computer();
